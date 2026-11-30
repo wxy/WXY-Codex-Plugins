@@ -1,6 +1,6 @@
 {
   "name": "wxy-writing-style",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Xingyu Wang's genre-aware editorial voice for drafting, polishing, reviewing, and adapting technical writing.",
   "author": {"name": "Xingyu Wang"},
   "skills": "./skills/",

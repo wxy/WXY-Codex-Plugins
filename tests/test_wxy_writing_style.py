@@ -38,13 +38,17 @@ class WritingStyleContract(unittest.TestCase):
         ):
             self.assertIn(marker, spec)
 
-    def test_narrative_and_optional_specialist_routing(self):
+    def test_narrative_and_staged_writing(self):
         spec = (SKILL / "SKILL.md").read_text()
         narrative = spec.split("## 有故事可讲的技术长帖与文章", 1)[1].split("## 四个", 1)[0]
         for marker in ("首句点题", "分别做了什么", "有出处", "第一次影响理解",
                        "当事人的归因", "先讲原本该怎么走", "后来怎样", "不套这个结构"):
             self.assertIn(marker, narrative)
-        self.assertIn("不把这些步骤叠成每篇必走的流程", spec)
+        workflow = spec.split("## 一套写作顺序", 1)[1].split("## 共用写法", 1)[0]
+        for marker in ("先用「写作技巧」", "再用「我的文风」成初稿", "润色同时用「我的文风」和「去 AI 味」",
+                       "只审不改", "短帖是一件不复杂的事", "长帖介于短帖和文章之间"):
+            self.assertIn(marker, workflow)
+        self.assertIn("初稿后对照正文，再在润色时分别复核", spec)
 
     def test_genres_and_corpus_scope(self):
         genres = (SKILL / "references/genres.md").read_text()
