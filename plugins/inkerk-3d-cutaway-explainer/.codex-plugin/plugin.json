@@ -1,7 +1,7 @@
 {
   "name": "inkerk-3d-cutaway-explainer",
-  "version": "0.1.0",
-  "description": "Source-backed Three.js cutaway explainers with semantic timing and reproducible render checks.",
+  "version": "0.1.1",
+  "description": "Source-backed realistic 3D cutaway explainers with semantic timing and reproducible render checks.",
   "author": {
     "name": "Xingyu Wang"
   },
@@ -17,6 +17,6 @@
       "3D scene continuity",
       "Frame-accurate rendering"
     ],
-    "defaultPrompt": "请把这个机制做成一条 3D 剖面科普短片，先校对原理并做可检查的关键帧。"
+    "defaultPrompt": "请把这个机制做成一条 3D 剖面科普短片，先校对原理，交风格样张供确认，再制作可检查的关键帧。"
   }
 }

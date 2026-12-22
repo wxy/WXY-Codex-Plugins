@@ -28,7 +28,7 @@ class CutawayExplainerPackagingTests(unittest.TestCase):
         self.assertEqual(len(skills), 1)
         self.assertEqual(skills[0].parent.name, PLUGIN.name)
         self.assertTrue((skills[0].parent / "agents/openai.yaml").is_file())
-        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["version"], "0.1.1")
 
     def test_package_has_no_executable_components(self) -> None:
         files = {str(path.relative_to(PLUGIN)) for path in PLUGIN.rglob("*") if path.is_file()}
@@ -49,6 +49,16 @@ class CutawayExplainerPackagingTests(unittest.TestCase):
         self.assertTrue(skill.startswith(f"---\nname: {PLUGIN.name}\ndescription: "))
         self.assertIn("](references/production.md)", skill)
         self.assertTrue((root / "references/production.md").is_file())
+
+    def test_skill_requires_style_approval_before_full_production(self) -> None:
+        root = PLUGIN / "skills" / PLUGIN.name
+        skill = (root / "SKILL.md").read_text()
+        reference = (root / "references/production.md").read_text()
+        for expected in ("用户明确确认一种风格再继续", "授权直接制作", "默认规划五个视觉锚点",
+                         "真实 3D 模型", "不能代替默认成片", "复查后才整片渲染"):
+            self.assertIn(expected, skill)
+        for expected in ("MeshPhysicalMaterial", "RoomEnvironment", "n / fps", "独立复核原理"):
+            self.assertIn(expected, reference)
 
 
 class MigratedSkillPackagingTests(unittest.TestCase):
