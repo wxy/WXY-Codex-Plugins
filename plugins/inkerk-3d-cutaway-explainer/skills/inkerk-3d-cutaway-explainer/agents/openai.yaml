@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D 剖面科普短片"
+  short_description: "用同一 3D 场景把一个内部机制讲清楚"
+  default_prompt: "请使用 $inkerk-3d-cutaway-explainer 把这个机制做成可验证的 3D 剖面科普短片。"
