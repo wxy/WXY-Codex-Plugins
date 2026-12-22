@@ -17,6 +17,10 @@ A single development home and repository marketplace for Codex plugins created b
 | [Codex Footprint](plugins/codex-footprint/README.md) | Local 0.4.7 · Available<br>本地 0.4.7 · 可安装 | Global Codex storage monitoring and alerts; explicit historical occupancy analysis through local hooks and MCP. No deletion.<br>全局监测 Codex 开发存储增长并提醒，按需分析历史会话相关占用，不执行删除。 |
 | [技术选题预研](plugins/tech-topic-research/README.md) | Available<br>可安装 | Evidence-first Chinese research for technical stories, viewpoints, and writing angles.<br>追溯一手证据、形成观点与最强反驳，判断技术消息是否值得写。 |
 | [3D 剖面科普短片](plugins/inkerk-3d-cutaway-explainer/README.md) | Available<br>可安装 | Make a verified 3D cutaway video about one internal mechanism.<br>用同一 3D 场景讲清一个内部机制。 |
+| [绘图简报与局部修图](plugins/visual-brief-workflow/README.md) | Available<br>可安装 | 为文章题图、正文插图、信息图、海报的生成与修订压缩上下文、整理绘图简报、锁定已确认的版本并选择局部修法；用于多轮绘图、引用参考图、改字改比例或避免反复重新生图。 |
+| [inKerk 光影插画](plugins/inkerk-illustration/README.md) | Available<br>可安装 | 老王的 inKerk 光影插画风格。 |
+| [减少返工](plugins/reduce-rework/README.md) | Available<br>可安装 | 由用户主动点名时，用来接续长任务、处理多轮修改，或把已有工作交给另一个执行者。 |
+| [写作技巧](plugins/writing-techniques/README.md) | Available<br>可安装 | 为 X 技术主帖、次日钩子、文章标题、导读和视频开场研究、选择或改写阅读入口；扩充写作技巧素材库，比较公开例文和自有复盘。 |
 
 <p align="center"><img src="assets/readme/section-install.svg" width="100%" alt="Install 安装"></p>
 
@@ -61,6 +65,12 @@ codex plugin add tech-topic-research@wxy-codex-plugins
 
 # Source-backed 3D cutaway explainers
 codex plugin add inkerk-3d-cutaway-explainer@wxy-codex-plugins
+
+# Other independently maintained inKerk skills
+codex plugin add visual-brief-workflow@wxy-codex-plugins
+codex plugin add inkerk-illustration@wxy-codex-plugins
+codex plugin add reduce-rework@wxy-codex-plugins
+codex plugin add writing-techniques@wxy-codex-plugins
 ```
 
 Then start a new Codex task so the installed skill is loaded. **Codex Daydream** needs no hooks. **PR Title Hook** and **Codex Footprint** include lifecycle hooks; review and trust them in Codex Settings. Footprint requires one global enablement before background observation; see its [setup and query guide](plugins/codex-footprint/README.md).
@@ -134,6 +144,21 @@ Privacy minimization is not a formal anonymization guarantee. Review generated p
 
 > 隐私最小化不等于形式化匿名保证；公开发布前仍应检查生成的海报提示词。
 
+### Skill source of truth · 技能源码
+
+Use this repository as the versioned source for WXY-created skills. Environments install the chosen plugin from that source; do not keep divergent maintenance copies. 本仓库集中维护老王自建技能的源码和版本，各环境只安装所需插件。
+
+Migration notes · 迁移说明：
+
+- **写作技巧**：保留采样和复盘方法；公开源码不含私有素材库的链接、页面 ID 或语料。
+- **inKerk 光影插画**：GPL 色板由配色参考中的 50 个色值等值重建，原始文件未复制。
+- **技术选题预研**：沿用现有包和注册，不重复添加。
+
+### External skills · 外部技能
+
+- [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone/tree/53160078a04926d98de57a233549612d1b89bdc9): Third-party skill, CC BY-NC 4.0. Install from and check the license at the upstream project. 第三方去 AI 味技能，按上游的 CC BY-NC 4.0 许可独立安装，本仓库不分发。
+- [Remotion](https://www.remotion.dev/docs/ai/skills): Install the four existing Remotion workflow skills (markup, studio, render, docs) from their existing external source. Remotion 四项保留原有外部安装来源，未复制进本仓库。
+
 <p align="center"><img src="assets/readme/section-development.svg" width="100%" alt="Development 开发"></p>
 
 Repository layout:
@@ -149,7 +174,11 @@ WXY-Codex-Plugins/
 │   ├── codex-pr-title-hook/
 │   ├── codex-footprint/
 │   ├── tech-topic-research/
-│   └── inkerk-3d-cutaway-explainer/
+│   ├── inkerk-3d-cutaway-explainer/
+│   ├── visual-brief-workflow/
+│   ├── inkerk-illustration/
+│   ├── reduce-rework/
+│   └── writing-techniques/
 ├── tests/
 └── README.md
 ```

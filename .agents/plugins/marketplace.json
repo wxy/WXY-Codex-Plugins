@@ -75,6 +75,54 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "visual-brief-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/visual-brief-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "inkerk-illustration",
+      "source": {
+        "source": "local",
+        "path": "./plugins/inkerk-illustration"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "reduce-rework",
+      "source": {
+        "source": "local",
+        "path": "./plugins/reduce-rework"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "writing-techniques",
+      "source": {
+        "source": "local",
+        "path": "./plugins/writing-techniques"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

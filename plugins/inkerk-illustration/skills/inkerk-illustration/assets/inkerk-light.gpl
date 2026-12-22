@@ -1,0 +1,54 @@
+GIMP Palette
+Name: inKerk Light
+Columns: 5
+# Reconstructed from the published values in references/light-and-color.md; not the original asset bytes.
+11 19 26	01 base
+27 59 75	01 structure
+88 164 176	01 air
+242 236 217	01 focus
+114 239 221	01 accent
+32 19 24	02 base
+97 48 55	02 structure
+175 98 82	02 air
+255 241 210	02 focus
+255 152 61	02 accent
+238 246 250	03 base
+183 215 229	03 structure
+116 156 184	03 air
+19 45 72	03 focus
+178 56 39	03 accent
+23 24 44	04 base
+53 56 88	04 structure
+118 112 152	04 air
+255 242 219	04 focus
+255 128 154	04 accent
+16 38 32	05 base
+43 82 72	05 structure
+141 168 107	05 air
+255 240 186	05 focus
+255 185 87	05 accent
+248 241 226	06 base
+223 206 173	06 structure
+162 166 141	06 air
+41 37 31	06 focus
+165 45 48	06 accent
+249 237 205	07 base
+224 187 139	07 structure
+137 172 181	07 air
+24 56 72	07 focus
+152 61 35	07 accent
+6 27 43	08 base
+18 57 85	08 structure
+50 124 136	08 air
+251 245 216	08 focus
+255 177 94	08 accent
+42 32 36	09 base
+100 60 48	09 structure
+190 140 98	09 air
+255 241 210	09 focus
+112 223 202	09 accent
+23 21 49	10 base
+67 60 112	10 structure
+161 138 193	10 air
+255 243 206	10 focus
+155 234 254	10 accent

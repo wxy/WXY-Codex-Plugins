@@ -51,5 +51,44 @@ class CutawayExplainerPackagingTests(unittest.TestCase):
         self.assertTrue((root / "references/production.md").is_file())
 
 
+class MigratedSkillPackagingTests(unittest.TestCase):
+    def test_catalog_resolves_all_new_skills_and_their_supporting_files(self):
+        import re
+
+        catalog = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        for name in ("visual-brief-workflow", "inkerk-illustration", "reduce-rework",
+                     "writing-techniques", "tech-topic-research"):
+            with self.subTest(name=name):
+                entries = [entry for entry in catalog["plugins"] if entry["name"] == name]
+                self.assertEqual(len(entries), 1)
+                package = ROOT / entries[0]["source"]["path"]
+                self.assertEqual(package.resolve(), (ROOT / "plugins" / name).resolve())
+                manifest = json.loads((package / ".codex-plugin/plugin.json").read_text())
+                self.assertEqual(manifest["name"], name)
+                self.assertFalse({"hooks", "mcpServers", "apps"}.intersection(manifest))
+                skill = package / manifest["skills"] / name
+                self.assertTrue((skill / "agents/openai.yaml").is_file())
+                for md in skill.rglob("*.md"):
+                    for ref in re.findall(r"\]\(((?:references|assets)/[^)]+)\)", md.read_text()):
+                        self.assertTrue((md.parent / ref).is_file(), ref)
+
+    def test_reconstructed_palette_matches_all_50_reference_colors(self):
+        import re
+
+        skill = ROOT / "plugins/inkerk-illustration/skills/inkerk-illustration"
+        guide = (skill / "references/light-and-color.md").read_text()
+        rows = re.findall(r"^\| \d\d .*", guide, re.MULTILINE)
+        hexes = re.findall(r"#([A-Fa-f0-9]{6})", "\n".join(rows))
+        self.assertEqual(len(hexes), 50)
+        palette = (skill / "assets/inkerk-light.gpl").read_text().splitlines()
+        self.assertEqual(palette[:3], ["GIMP Palette", "Name: inKerk Light", "Columns: 5"])
+        self.assertEqual([list(map(int, row.split()[:3])) for row in palette[4:]],
+                         [[int(color[i:i+2], 16) for i in (0, 2, 4)] for color in hexes])
+
+    def test_private_corpus_location_is_not_packaged(self):
+        ref = ROOT / "plugins/writing-techniques/skills/writing-techniques/references/corpus.md"
+        self.assertNotIn("chatgpt.com/space/", ref.read_text())
+
+
 if __name__ == "__main__":
     unittest.main()
