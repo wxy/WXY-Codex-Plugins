@@ -1,15 +1,15 @@
 {
   "name": "inkerk-3d-cutaway-explainer",
-  "version": "0.1.0",
-  "description": "Source-backed Three.js cutaway explainers with semantic timing and reproducible render checks.",
+  "version": "0.1.1",
+  "description": "Source-backed realistic Three.js cutaway explainers with semantic timing and reproducible render checks.",
   "author": {
     "name": "Xingyu Wang"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "3D 剖面科普短片",
-    "shortDescription": "用同一 3D 场景把一个内部机制讲清楚。",
-    "longDescription": "核对部件、流向和工作顺序，按旁白语义安排镜头，用确定性逐帧渲染和静音复核交付科普短片。",
+    "shortDescription": "默认用 Three.js 的同一 3D 场景把一个内部机制讲清楚。",
+    "longDescription": "先确认风格，再用 Three.js 建立真实感剖面场景，核对部件、流向和工作顺序，按语义定时、确定性逐帧渲染和静音复核交付科普短片。",
     "developerName": "Xingyu Wang",
     "category": "Productivity",
     "capabilities": [
@@ -17,6 +17,6 @@
       "3D scene continuity",
       "Frame-accurate rendering"
     ],
-    "defaultPrompt": "请把这个机制做成一条 3D 剖面科普短片，先校对原理并做可检查的关键帧。"
+    "defaultPrompt": "请把这个机制做成一条 3D 剖面科普短片，先校对原理，交风格样张供确认，再制作可检查的关键帧。"
   }
 }

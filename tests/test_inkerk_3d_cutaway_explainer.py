@@ -28,7 +28,7 @@ class CutawayExplainerPackagingTests(unittest.TestCase):
         self.assertEqual(len(skills), 1)
         self.assertEqual(skills[0].parent.name, PLUGIN.name)
         self.assertTrue((skills[0].parent / "agents/openai.yaml").is_file())
-        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["version"], "0.1.1")
 
     def test_package_has_no_executable_components(self) -> None:
         files = {str(path.relative_to(PLUGIN)) for path in PLUGIN.rglob("*") if path.is_file()}
@@ -49,6 +49,33 @@ class CutawayExplainerPackagingTests(unittest.TestCase):
         self.assertTrue(skill.startswith(f"---\nname: {PLUGIN.name}\ndescription: "))
         self.assertIn("](references/production.md)", skill)
         self.assertTrue((root / "references/production.md").is_file())
+
+    def test_skill_requires_style_approval_before_full_production(self) -> None:
+        root = PLUGIN / "skills" / PLUGIN.name
+        skill = (root / "SKILL.md").read_text()
+        reference = (root / "references/production.md").read_text()
+        for expected in ("用户明确确认一种风格再继续", "授权直接制作", "默认规划五个视觉锚点",
+                         "真实 3D 模型", "不能代替默认成片", "复查后才整片渲染"):
+            self.assertIn(expected, skill)
+        for expected in ("MeshPhysicalMaterial", "RoomEnvironment", "n / fps", "独立复核原理"):
+            self.assertIn(expected, reference)
+
+
+    def test_default_engine_requires_explicit_opt_in_for_alternatives(self) -> None:
+        root = PLUGIN / "skills" / PLUGIN.name
+        skill = (root / "SKILL.md").read_text()
+        reference = (root / "references/production.md").read_text()
+        manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
+        self.assertIn("Three.js", manifest["description"])
+        engine_policy = skill.split("## 预览再导出", 1)[1]
+        self.assertRegex(engine_policy, r"默认且优先使用 Three\.js[^。]*。")
+        self.assertIn("用户未明确另选引擎时，不使用、不安装 Blender", engine_policy)
+        self.assertIn("其他 3D 引擎也须用户明确选择", engine_policy)
+        self.assertIn("默认 Three.js 由本地 HTTP 服务", reference)
+        self.assertIn("只有用户明确另选引擎时才使用", reference)
+        self.assertIn("默认 Three.js 源工程在无 Blender 环境也可运行", reference)
+        self.assertIn("交付可复现源工程", engine_policy)
+        self.assertNotIn("按项目选 Blender、Three.js", skill)
 
 
 class MigratedSkillPackagingTests(unittest.TestCase):
