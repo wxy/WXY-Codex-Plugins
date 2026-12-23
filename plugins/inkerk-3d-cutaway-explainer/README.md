@@ -1,6 +1,6 @@
 # 3D 剖面科普短片 / 3D Cutaway Explainer
 
-从原理图、参考图或旁白出发，用同一 3D 场景讲清部件、流向和工作顺序。适用于科普短片、透视拆解与机械原理解说。已有 Remotion 项目可继续用原有预览和渲染。
+从原理图、参考图或旁白出发，用同一 3D 场景讲清部件、流向和工作顺序。适用于科普短片、透视拆解与机械原理解说。默认用 Three.js 制作真实 3D 场景，无需 Blender。先确认风格样张，再做关键帧和短预览；已有 Remotion 项目可继续承担字幕、音轨与合成。
 
 ```sh
 codex plugin add inkerk-3d-cutaway-explainer@wxy-codex-plugins

@@ -61,6 +61,23 @@ class CutawayExplainerPackagingTests(unittest.TestCase):
             self.assertIn(expected, reference)
 
 
+    def test_default_engine_requires_explicit_opt_in_for_alternatives(self) -> None:
+        root = PLUGIN / "skills" / PLUGIN.name
+        skill = (root / "SKILL.md").read_text()
+        reference = (root / "references/production.md").read_text()
+        manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
+        self.assertIn("Three.js", manifest["description"])
+        engine_policy = skill.split("## 预览再导出", 1)[1]
+        self.assertRegex(engine_policy, r"默认且优先使用 Three\.js[^。]*。")
+        self.assertIn("用户未明确另选引擎时，不使用、不安装 Blender", engine_policy)
+        self.assertIn("其他 3D 引擎也须用户明确选择", engine_policy)
+        self.assertIn("默认 Three.js 由本地 HTTP 服务", reference)
+        self.assertIn("只有用户明确另选引擎时才使用", reference)
+        self.assertIn("默认 Three.js 源工程在无 Blender 环境也可运行", reference)
+        self.assertIn("交付可复现源工程", engine_policy)
+        self.assertNotIn("按项目选 Blender、Three.js", skill)
+
+
 class MigratedSkillPackagingTests(unittest.TestCase):
     def test_catalog_resolves_all_new_skills_and_their_supporting_files(self):
         import re
