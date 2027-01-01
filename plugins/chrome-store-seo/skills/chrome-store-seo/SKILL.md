@@ -21,6 +21,12 @@ description: 跨项目准备 Chrome 浏览器扩展上架、提交新版、Chrom
 4. 检查 default_locale、_locales/<代码>/messages.json 与 __MSG_…__；逐项展开真实字段，不以占位符长度代替最终长度。按目标语言重新找用户叫法，不逐字翻译。核对后台每个语言的详细描述、截图及视频；不能把缺译回退当作已翻译。首张图用真实界面表现一次输入和结果，避免真实用户隐私。不得把开发中未发布的功能写入现版。
 5. 运行 python3 scripts/check_listing.py 扩展解包根目录。仅限可信本地构建目录，脚本只读清单和消息文件，不运行扩展。缺译是复核提示；人工检查实际回退、单一用途、数据披露与权限一致性，无法取得构建包就标未验。按最新官方文档和后台字段复核。
 
+## 官网检查：从网页到安装或使用（每次提审都列出）
+
+- 逐语言核对产品页和演示页。将按钮目标与已核实的正式扩展 ID 对照，确认直达正确的 Chrome Web Store 详情页，检查可见性和地区限制。入口靠近功能演示，清楚说明将前往商店。禁止暗示网页可静默或内联安装，不链接来历不明的安装包。
+- 在桌面 Chrome 区分未安装、已安装、禁用或无法确认。未安装或未知时保留商店入口；已安装可展示真实的使用指引（如工具栏入口）。只有项目确有此能力时才建议直接打开功能；若使用 externally_connectable，仅允许必要的可信站点，验证来源和消息，只接受明确动作。无回应不能断定未安装，不为检测而扩大权限。
+- 输出页面、实际落点、ID 一致性、安装后入口及待测项。无官网标不适用，未实测标待核。与离线清单检查分列；不自动改站、安装、发消息或变更权限。Android 原生应用和 PWA 安装提示不适用于桌面扩展。
+
 ## 输出给项目
 
 交付一份按语言划分的清单：目标用户的查询 → 由哪个字段或页面回答；每个 locale 的可复制名称、摘要及字符数、独立详细描述和首图建议；分别标注需重新打包的字段、后台可编辑项和可选站外入口。已有表现好的字段说明保留理由。列出阻塞、未知与可选改进。记录版本、地区和基线，发版后同口径比较曝光、商店访问与安装，能区分来源时单列，不把推广流量算成搜索提升。
@@ -32,3 +38,5 @@ description: 跨项目准备 Chrome 浏览器扩展上架、提交新版、Chrom
 - https://developer.chrome.com/docs/extensions/reference/manifest
 - https://developer.chrome.com/docs/extensions/reference/api/i18n
 - https://developer.chrome.com/docs/webstore/troubleshooting
+- https://developer.chrome.com/docs/extensions/mv2/inline-faq
+- https://developer.chrome.com/docs/extensions/develop/concepts/messaging#external-webpage

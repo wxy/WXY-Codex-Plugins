@@ -1,6 +1,6 @@
 {
   "name": "apple-aso",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Preflight Apple App Store submissions across locales. 联合优化商店名称、副标题与关键词。",
   "author": {
     "name": "Xingyu Wang"

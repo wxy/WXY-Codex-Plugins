@@ -1,6 +1,6 @@
 {
   "name": "chrome-store-seo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Chrome Web Store discovery and localization preflight. 检查扩展包和商店搜索入口。",
   "author": {
     "name": "Xingyu Wang"
