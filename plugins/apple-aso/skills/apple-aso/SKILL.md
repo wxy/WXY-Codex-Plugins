@@ -22,6 +22,13 @@ description: 在任何 iOS、iPadOS、macOS 项目准备苹果商店上架、提
 4. 跨语言区：同一市场覆盖的多个版本优先互补，但各自要自然、服务本地用户。比较 flashlight / torch 等实际叫法。重叠词列理由，不强制跨语言去重，不承诺拼接、排名或流量倍增。每个地区版本也可能是另一市场的主要页面。
 5. 有明显不同的搜索意图与对应截图时才建议自定产品页面 (CPP)。按平台核实可用性，从最近已获批版本中选择已有关键词，给不同页面分配独特组合；获批且可见才可能出现在自然搜索中。它分流既有词，不扩充关键词额度，也不要求买广告。
 
+## 官网检查：从网页到安装或打开（每次提审都列出）
+
+- 用正式数字 App ID 和已确认的商店链接，逐语言核对 iOS/iPadOS 产品详情页及对应的在线体验页。检查实际返回的 HTML head 中是否只有一条匹配的 `<meta name="apple-itunes-app" content="app-id=YOUR_NUMERIC_ID">`，并保留可访问的普通商店链接。多产品首页不默认绑定某个应用。仅 Mac 产品不套用 iOS 横幅。
+- Safari Smart App Banner：未安装时引导查看商店，已安装时打开应用。区分源码存在、线上标签匹配和真机已验证。设备不兼容、地区未上架或用户已关闭等情况会影响展示。不要把横幅当作上架或直接安装的保证。
+- 只有已实现并验证深链时再建议 app-argument。打开应用和恢复当前网页状态分开测试；绝不把草稿正文、凭证或个人信息拼入 URL。
+- 输出页面、期望 ID、实际入口、未安装/已安装表现、待测与修复建议。无对应页面标不适用，未实测标待核。与离线字段检查分列，非审核硬门槛。只读，不部署、不代安装。
+
 ## 3. 校验并交付
 
 对每个平台版本分别运行技能目录下的 python3 scripts/audit.py < draft.json。输入 UTF-8 JSON 数组，每个 locale 一行，例如：
@@ -39,3 +46,4 @@ description: 在任何 iOS、iPadOS、macOS 项目准备苹果商店上架、提
 - https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/
 - https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/
 - https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions/
+- https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners
