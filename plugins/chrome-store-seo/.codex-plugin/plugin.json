@@ -1,0 +1,15 @@
+{
+  "name": "chrome-store-seo",
+  "version": "0.1.0",
+  "description": "Chrome Web Store discovery and localization preflight. 检查扩展包和商店搜索入口。",
+  "author": {
+    "name": "Xingyu Wang"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Chrome 扩展商店搜索优化",
+    "shortDescription": "核对扩展名称、摘要、多语言详情、站内与外部入口。",
+    "developerName": "Xingyu Wang",
+    "category": "Productivity"
+  }
+}
