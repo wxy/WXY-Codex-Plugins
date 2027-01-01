@@ -1,0 +1,15 @@
+{
+  "name": "apple-aso",
+  "version": "0.1.0",
+  "description": "Preflight Apple App Store submissions across locales. 联合优化商店名称、副标题与关键词。",
+  "author": {
+    "name": "Xingyu Wang"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "苹果商店 ASO",
+    "shortDescription": "上架前检查语言区、三项搜索字段和关键词预算。",
+    "developerName": "Xingyu Wang",
+    "category": "Productivity"
+  }
+}
