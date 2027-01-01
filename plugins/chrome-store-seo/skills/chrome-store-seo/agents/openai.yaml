@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chrome 扩展商店搜索优化"
+  short_description: "扩展上架前检查商店搜索入口、名称、摘要、多语言详情与真实使用场景。"
+  default_prompt: "用 $chrome-store-seo 检查本次 Chrome 扩展送审材料，区分包内和后台字段。"
+policy:
+  allow_implicit_invocation: true

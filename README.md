@@ -20,6 +20,7 @@ A single development home and repository marketplace for Codex plugins created b
 | [绘图简报与局部修图](plugins/visual-brief-workflow/README.md) | Available<br>可安装 | 为文章题图、正文插图、信息图、海报的生成与修订压缩上下文、整理绘图简报、锁定已确认的版本并选择局部修法；用于多轮绘图、引用参考图、改字改比例或避免反复重新生图。 |
 | [inKerk 光影插画](plugins/inkerk-illustration/README.md) | Available<br>可安装 | 老王的 inKerk 光影插画风格。 |
 | [减少返工](plugins/reduce-rework/README.md) | Available<br>可安装 | 由用户主动点名时，用来接续长任务、处理多轮修改，或把已有工作交给另一个执行者。 |
+| [Chrome 扩展商店搜索优化](plugins/chrome-store-seo/README.md) | Available · 可安装 | Chrome Web Store discovery. 扩展名称、摘要、详情和多语言入口。 |
 | [苹果商店 ASO](plugins/apple-aso/README.md) | Available · 可安装 | Apple submission preflight. 按语言区检查应用名称、副标题和关键词。 |
 | [写作技巧](plugins/writing-techniques/README.md) | Available<br>可安装 | 为 X 技术主帖、次日钩子、文章标题、导读和视频开场研究、选择或改写阅读入口；扩充写作技巧素材库，比较公开例文和自有复盘。 |
 
@@ -73,6 +74,7 @@ codex plugin add inkerk-illustration@wxy-codex-plugins
 codex plugin add reduce-rework@wxy-codex-plugins
 codex plugin add writing-techniques@wxy-codex-plugins
 codex plugin add apple-aso@wxy-codex-plugins
+codex plugin add chrome-store-seo@wxy-codex-plugins
 ```
 
 Then start a new Codex task so the installed skill is loaded. **Codex Daydream** needs no hooks. **PR Title Hook** and **Codex Footprint** include lifecycle hooks; review and trust them in Codex Settings. Footprint requires one global enablement before background observation; see its [setup and query guide](plugins/codex-footprint/README.md).
